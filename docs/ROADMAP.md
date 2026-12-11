@@ -1,0 +1,26 @@
+# Implementation roadmap
+
+This roadmap follows the eight phases in [SRS v1.0](SRS.md). Start only the step the user requests. Before using an integration, check the official documentation for the installed version and record it in `docs/versions.md`. Report missing tools or environments as `unavailable` and leave the affected integration checks open. At the end of each step, run tests, document the real integration check and its outcome, and update the relevant documentation.
+
+| Phase | Work | Completion evidence |
+|---|---|---|
+| 1. Linux infrastructure management | FR-01 and FR-02. Establish the application foundation, authentication, role checks, audit logs, and restricted helper. Add interface monitoring, namespace and veth management, bridges, VLANs, routing, traffic control, and connectivity tests. | Read live interface data. Verify authorized changes and their audit records on an isolated Linux host. Verify that a Viewer cannot change configuration. |
+| 2. 5G Core integration | FR-03. Integrate Open5GS health, logs, service controls, subscriber configuration, and supported UE and PDU session visibility. | Use a running Open5GS deployment to verify health, logs, and authorized operations. Use a compatible RAN and UE or simulator to verify registration and a PDU session. |
+| 3. Open RAN integration | FR-04. Select compatible RAN and RIC implementations. Integrate supported status, metrics, interfaces, policies, and deterministic xApp and rApp operations. | Connect to the selected RAN and RIC, verify the exposed capabilities, and record unsupported interfaces. |
+| 4. Network slicing | FR-05. Implement slice profiles, QoS, scheduling, admission control, utilization monitoring, and alerts once enforcement points are agreed. | Verify admission and rejection against configured limits. Demonstrate that an accepted policy takes effect at the agreed enforcement point. |
+| 5. Network simulation and NTN | FR-06 and FR-07. Run and compare asynchronous ns-3 scenarios. Add NTN link-budget, propagation-delay, coverage, and reporting calculations. | Run an actual ns-3 scenario and verify its stored results. Compare NTN calculations with documented reference cases. |
+| 6. Security | FR-08. Integrate Zeek events, rule-based alerts, operator review, STRIDE threat modelling, and authorized nftables changes. | Generate a Zeek event from test traffic and verify the alert workflow. Verify an authorized firewall change on an isolated host. |
+| 7. Cloud-native infrastructure | FR-09. Integrate Docker status, logs, and lifecycle controls, plus Kubernetes status and authorized scaling. | Verify lifecycle actions against Docker and scaling against a configured test cluster. |
+| 8. Final integration | FR-10, FR-12, and SRS §11. Consolidate the dashboard, real-time and historical monitoring, alerts, reports, exports, backup and restore, and deployment documentation. | Run end-to-end acceptance checks, verify report exports and database restore, and measure dashboard load time against the agreed workload. |
+
+FR-11 is an optional research extension. Start it only on a separate user request.
+
+## SRS gaps and ambiguities
+
+- **Phase sequencing.** SRS §12 omits authentication as a named phase and places audit logs in Phase 8. FR-01 and NFR-02 require authorization and auditing as soon as Phase 1 can change network configuration. The roadmap puts those controls in Phase 1 before privileged operations are enabled.
+- **Role boundaries.** SRS §2.3 lets Network Operators manage authorized network configurations. UC-02 assigns namespace creation to an Administrator, and UC-07 uses an Administrator for container management. Define permissions by action for Linux networking, subscribers, RAN policies, firewall rules, containers, Kubernetes, and access to sensitive logs.
+- **Integration baseline.** SRS §§2.4, 5.2, and 9 leave versions and compatibility open. Select the Ubuntu release, Open5GS deployment and supported management interfaces, RAN/RIC/UE environment, ns-3 modules, and test infrastructure. Clarify which project-authored integration artifacts are covered by the JavaScript-only rule when an external framework expects another language, and how Open5GS-owned data relates to application data in PostgreSQL.
+- **Slice enforcement.** FR-05 requires scheduling and QoS, UC-04 expects the system to apply slice configurations, and §11 checks configuration and validation. Specify where policies take effect, which resources admission control measures, and how to verify enforcement.
+- **Operational safety and recovery.** Define the restricted helper's allowed actions and targets, how to detect and recover from partial changes, audit contents and retention, and measurable backup and restore objectives.
+- **Simulation and NTN inputs.** Define supported ns-3 scenarios, reproducibility controls, and execution limits. Specify NTN models, units, coverage and availability assumptions, and numerical reference cases.
+- **Measurable acceptance.** NFR-01 specifies a three-second dashboard load target under an undefined workload. Define the workload, metric freshness and retention targets, and acceptance checks for requirements absent from §11, including service lifecycle, firewall management, report exports, and database restore.

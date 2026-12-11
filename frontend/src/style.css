@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #17253b;
+  background: #f6f8fc;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 18rem) 1fr;
+  min-height: 100vh;
+}
+
+nav {
+  background: #111f33;
+  color: #fff;
+  padding: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+nav a {
+  display: block;
+  color: inherit;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.35rem;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background: #2b4667;
+}
+
+main {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+h1 {
+  margin: 0;
+}
+
+@media (max-width: 42rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

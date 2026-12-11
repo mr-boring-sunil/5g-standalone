@@ -1,0 +1,2 @@
+-- The initial schema contains only the migration ledger.
+-- Application tables belong to the steps that introduce them.
