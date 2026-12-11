@@ -36,6 +36,7 @@ nav a[aria-current="page"] {
 }
 
 main {
+  min-width: 0;
   padding: clamp(1rem, 4vw, 3rem);
 }
 
@@ -47,4 +48,48 @@ h1 {
   .layout {
     grid-template-columns: 1fr;
   }
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+form label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+nav button {
+  margin-top: 1rem;
+}
+
+.network-table {
+  overflow-x: auto;
+}
+
+.network-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.network-table th,
+.network-table td {
+  border-bottom: 1px solid #dce3ee;
+  padding: 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.performance-chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  padding: 0.5rem;
+  background: white;
 }

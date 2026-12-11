@@ -1,0 +1,12 @@
+[Unit]
+Description=RAN local helper
+
+[Service]
+User=ran-helper
+ExecStart=/usr/bin/node /opt/ran-platform/helper/main.js
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

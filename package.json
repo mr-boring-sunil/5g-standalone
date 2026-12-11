@@ -2,17 +2,23 @@
   "name": "5g-standalone",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env backend/server.js",
     "dev:frontend": "vite frontend",
     "build": "vite build frontend",
+    "worker": "node --env-file-if-exists=.env backend/jobs/worker.js",
+    "monitor": "node --env-file-if-exists=.env backend/performance/worker.js",
     "test": "node --test"
   },
   "dependencies": {
     "express": "4.22.3",
+    "pg": "8.23.1",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "vite": "5.4.21"

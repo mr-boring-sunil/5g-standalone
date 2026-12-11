@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: RAN Monitoring
+    folder: RAN Monitoring
+    type: file
+    editable: false
+    disableDeletion: true
+    options:
+      path: ${RAN_GRAFANA_DASHBOARDS}
